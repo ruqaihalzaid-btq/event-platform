@@ -37,3 +37,39 @@ Events I'd actually go to this week:
 | 3 | AI Workshop | Tech | Kuwait City | CODED | 2026-12-17 | 18:00 | 5.000 | false |
 
 `id` and `created_at` filled themselves in.
+
+## My 2 questions
+
+### 1. "Which events are in Kuwait City?" (only one area)
+
+```sql
+select id, title, area, venue, event_date
+from events
+where area = 'Kuwait City'
+order by event_date;
+```
+
+**Claude's answer:** 2 events.
+- Photography Walk at Kuwait Towers, 16 Dec 2026
+- AI Workshop at CODED, 17 Dec 2026
+
+### 2. "What's on after 15 December, sorted by date?" (everything after a date)
+
+```sql
+select id, title, area, event_date, start_time
+from events
+where event_date > '2026-12-15'
+order by event_date;
+```
+
+**Claude's answer:** 2 events, earliest first.
+- Photography Walk, 16 Dec 2026 at 16:30 (Kuwait City)
+- AI Workshop, 17 Dec 2026 at 18:00 (Kuwait City)
+
+Both answers match what the Table Editor shows.
+
+## The SQL in simple words
+
+- **CREATE TABLE** made the empty `events` table with its columns.
+- **INSERT** added my 3 events as rows.
+- **SELECT** asked questions and read rows back without changing anything.
