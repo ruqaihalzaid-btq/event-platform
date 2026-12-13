@@ -1,0 +1,27 @@
+# Event Platform – Database
+
+My app remembers **local events: what, where, when**.
+Everything lives in one table in Supabase, so any device can reach it.
+
+- **Supabase project:** `e-commerce-app-db` (the `events` table sits next to an existing `orders` table, which I did not touch)
+- **Table name:** `events`
+- **One row =** one event
+
+## Columns
+
+| Column | Type | Required? | Why it's there |
+|---|---|---|---|
+| `id` | number (fills itself in) | yes | A unique number for every event, so each row can be found on its own. |
+| `created_at` | date + time (fills itself in with "now") | yes | When I added the event to the database. |
+| `title` | text | yes | The name of the event, e.g. "Startup Meetup". |
+| `category` | text | no | The kind of event (Business, Photography, Tech…). I'll **filter** by it. |
+| `area` | text | yes | The area in Kuwait (Salmiya, Kuwait City…). I'll **filter** by it. |
+| `venue` | text | no | The exact place inside the area. |
+| `event_date` | date | yes | The day the event happens. I'll **sort and filter** by it. |
+| `start_time` | time | no | What time it starts. |
+| `price_kd` | number (3 decimals, KD) | no, starts at 0 | The ticket price in Kuwaiti dinars. A number, not text, so I can compare prices. |
+| `is_free` | true/false | yes, starts as true | A quick yes/no: is it free? |
+| `description` | text | no | A short note about the event. |
+
+Row Level Security is on, so nobody can read or change the table from the
+internet until I add a rule for it (later this week, with the website).
