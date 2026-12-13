@@ -73,3 +73,13 @@ Both answers match what the Table Editor shows.
 - **CREATE TABLE** made the empty `events` table with its columns.
 - **INSERT** added my 3 events as rows.
 - **SELECT** asked questions and read rows back without changing anything.
+
+## Showing the events on the website
+
+The page at https://event-platform-rho-eight.vercel.app reads the `events`
+table straight from Supabase every time it opens.
+
+- I added one rule (a "policy") to the table: **anyone can read events**.
+  Nobody can add, change or delete events from the website.
+- The page uses the project's **publishable key**. That key is made to sit in a
+  web page; the rule above is what limits it to reading.
