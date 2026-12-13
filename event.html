@@ -32,6 +32,15 @@
     .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; font-weight: 600; text-decoration: none; background: #c2349b; color: #fff; }
     .btn.outline { background: #fff; color: #c2349b; border: 2px solid #c2349b; }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .rsvp { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .rsvp-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 2px solid #c2349b; background: #c2349b; color: #fff; cursor: pointer; }
+    .rsvp-btn:hover { filter: brightness(1.08); }
+    .rsvp-btn.going { background: #e7f6ec; border-color: #17733a; color: #17733a; }
+    .rsvp-btn:disabled { opacity: .6; cursor: default; }
+    .rsvp-count { color: #555; font-size: 15px; }
+    .rsvp-card { text-align: center; background: #fff7fb; border-color: #f3c6e2; }
+    .rsvp-card .rsvp { justify-content: center; }
+    .hero .going-pill { display: inline-block; margin-top: 10px; font-size: 14px; background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 999px; }
     #message { text-align: center; color: #666; padding: 40px 20px; }
     footer { margin-top: 32px; font-size: 14px; color: #777; }
     a { color: #0b63ce; }
@@ -113,6 +122,8 @@
         el("p", "where", "at " + placeText(ev)),
         tags
       );
+      const pill = el("div", "going-pill", "🙋 " + goingText(ev.going_count || 0));
+      heroEl.appendChild(pill);
 
       // --- About ---
       const about = el("div", "card");
@@ -130,6 +141,8 @@
       add("Venue", ev.venue || "Not set");
       add("Category", ev.category || "Not set");
       add("Price", ev.is_free ? "Free" : Number(ev.price_kd).toFixed(3) + " KD");
+      add("Going", goingText(ev.going_count || 0));
+      const goingDd = facts.lastElementChild;
       add("Added", new Date(ev.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
       details.appendChild(facts);
 
@@ -154,7 +167,16 @@
       actions.append(open, back);
       venue.appendChild(actions);
 
-      contentEl.replaceChildren(about, details, venue);
+      // --- RSVP ---
+      const rsvp = el("div", "card rsvp-card");
+      rsvp.appendChild(el("h2", null, "Are you going?"));
+      rsvp.appendChild(el("p", null, "Let others know you'll be there."));
+      rsvp.appendChild(rsvpControl(ev, (n) => {
+        pill.textContent = "🙋 " + goingText(n);
+        goingDd.textContent = goingText(n);
+      }));
+
+      contentEl.replaceChildren(rsvp, about, details, venue);
     }
 
     loadEvent();

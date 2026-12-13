@@ -84,3 +84,67 @@ function coverEl(ev, className) {
   }
   return wrap;
 }
+
+// ---- RSVP ----
+// This browser remembers which events you said you're going to,
+// so the button shows "You're going" and a second click cancels.
+function hasRsvped(id) {
+  return localStorage.getItem("rsvp_" + id) === "yes";
+}
+
+function goingText(n) {
+  return n === 1 ? "1 person going" : n + " people going";
+}
+
+// Tell Supabase: +1 (going) or -1 (cancel). Returns the new count.
+async function sendRsvp(id, going) {
+  const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/rsvp_event", {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_event_id: id, p_going: going })
+  });
+  if (!res.ok) throw new Error("Supabase answered " + res.status);
+  return res.json();
+}
+
+// The RSVP button + "N people going" text, ready to put on a page.
+// onChange(newCount) is called after a successful click.
+function rsvpControl(ev, onChange) {
+  const box = el("div", "rsvp");
+  const btn = el("button", "rsvp-btn");
+  btn.type = "button";
+  const count = el("span", "rsvp-count");
+  let total = ev.going_count || 0;
+
+  function paint() {
+    const going = hasRsvped(ev.id);
+    btn.textContent = going ? "✓ You're going" : "✋ I'm going";
+    btn.classList.toggle("going", going);
+    btn.title = going ? "Click to cancel your RSVP" : "Let others know you'll be there";
+    btn.setAttribute("aria-pressed", going ? "true" : "false");
+    count.textContent = goingText(total);
+  }
+
+  btn.addEventListener("click", async () => {
+    const goingNow = !hasRsvped(ev.id);
+    btn.disabled = true;
+    try {
+      const newTotal = await sendRsvp(ev.id, goingNow);
+      if (newTotal === null) throw new Error("event not found");
+      total = newTotal;
+      if (goingNow) localStorage.setItem("rsvp_" + ev.id, "yes");
+      else localStorage.removeItem("rsvp_" + ev.id);
+      ev.going_count = total;
+      paint();
+      if (onChange) onChange(total);
+    } catch (err) {
+      count.textContent = "Couldn't save your RSVP: " + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  paint();
+  box.append(btn, count);
+  return box;
+}

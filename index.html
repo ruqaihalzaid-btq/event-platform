@@ -28,6 +28,12 @@
     .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cover-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ff9a3c, #ff5f6d 55%, #c2349b); font-size: 56px; }
     .form-hint { font-size: 13px; color: #777; }
+    .rsvp { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .rsvp-btn { font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 999px; border: 2px solid #c2349b; background: #c2349b; color: #fff; cursor: pointer; }
+    .rsvp-btn:hover { filter: brightness(1.08); }
+    .rsvp-btn.going { background: #e7f6ec; border-color: #17733a; color: #17733a; }
+    .rsvp-btn:disabled { opacity: .6; cursor: default; }
+    .rsvp-count { color: #555; font-size: 15px; }
     .event-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-1px); }
     .meta a { color: #0b63ce; text-decoration: none; }
     .meta a:hover { text-decoration: underline; }
@@ -247,6 +253,7 @@
           card.appendChild(tags);
 
           if (ev.description) card.appendChild(el("p", "desc", ev.description));
+          card.appendChild(rsvpControl(ev));
 
           const links = el("div", "card-links");
           const more = el("a", null, "View details →");

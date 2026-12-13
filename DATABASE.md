@@ -23,6 +23,7 @@ Everything lives in one table in Supabase, so any device can reach it.
 | `is_free` | true/false | yes, starts as true | A quick yes/no: is it free? |
 | `description` | text | no | A short note about the event. |
 | `image_url` | text (a link) | no | A link to the event's cover photo. Must start with `https://`, up to 500 characters. Added later for the website. |
+| `going_count` | number | yes, starts at 0 | How many people pressed "I'm going". Never below 0. Only the RSVP function can change it. |
 
 Row Level Security is on, so nobody can read or change the table from the
 internet until I add a rule for it (later this week, with the website).
@@ -122,3 +123,18 @@ I added a new column, `image_url`, so every event can have a cover photo.
 - The **Add an event** form has a "Cover photo link" box. Leave it empty and
   the event gets a coloured cover with an emoji for its category.
 - The photo shows on each event card and behind the title on the event's page.
+
+## RSVP ("I'm going")
+
+Every event has an **✋ I'm going** button, on its card and on its own page.
+
+- New column `going_count` counts how many people said they're going.
+- The website **can't** change that number directly. It can only call one
+  database function, `rsvp_event(event_id, going)`:
+  - `going = true`: adds 1
+  - `going = false`: takes 1 away (never below 0)
+- The visitor's browser remembers that they RSVP'd, so the button turns into
+  **✓ You're going**, and a second click cancels.
+- There's no login, so this is a simple counter: someone could RSVP again
+  from another browser. Good enough for a practice project. Real names or
+  stopping duplicates would need a login and an `rsvps` table.
