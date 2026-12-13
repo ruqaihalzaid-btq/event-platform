@@ -22,6 +22,7 @@ Everything lives in one table in Supabase, so any device can reach it.
 | `price_kd` | number (3 decimals, KD) | no, starts at 0 | The ticket price in Kuwaiti dinars. A number, not text, so I can compare prices. |
 | `is_free` | true/false | yes, starts as true | A quick yes/no: is it free? |
 | `description` | text | no | A short note about the event. |
+| `image_url` | text (a link) | no | A link to the event's cover photo. Must start with `https://`, up to 500 characters. Added later for the website. |
 
 Row Level Security is on, so nobody can read or change the table from the
 internet until I add a rule for it (later this week, with the website).
@@ -108,3 +109,16 @@ The page now has an **Add an event** form. It saves a new row in `events`.
   date formatting, the Google Maps link).
 
 No new columns were needed: the Maps link is built from `venue` + `area`.
+
+## Cover photos
+
+I added a new column, `image_url`, so every event can have a cover photo.
+
+- The photo itself isn't stored in the database, only a **link** to it.
+- My 3 events use free photos from Unsplash (Unsplash's licence allows this):
+  - Startup Meetup: people chatting at an indoor event
+  - Photography Walk: Kuwait Towers
+  - AI Workshop: two people coding together
+- The **Add an event** form has a "Cover photo link" box. Leave it empty and
+  the event gets a coloured cover with an emoji for its category.
+- The photo shows on each event card and behind the title on the event's page.

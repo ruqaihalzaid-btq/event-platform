@@ -54,3 +54,33 @@ async function fetchEvents(query) {
   if (!res.ok) throw new Error("Supabase answered " + res.status);
   return res.json();
 }
+
+// ---- Cover photos ----
+// Emoji used on the coloured cover when an event has no photo (or it fails to load)
+const CATEGORY_EMOJI = {
+  business: "💼", tech: "💻", photography: "📷", sports: "⚽",
+  art: "🎨", food: "🍽️", music: "🎵"
+};
+
+function fallbackCover(ev) {
+  const box = el("div", "cover-fallback");
+  const key = (ev.category || "").toLowerCase();
+  box.appendChild(el("span", null, CATEGORY_EMOJI[key] || "📅"));
+  return box;
+}
+
+// A cover element: the event's photo, or the coloured fallback.
+function coverEl(ev, className) {
+  const wrap = el("div", "cover " + (className || ""));
+  if (ev.image_url && ev.image_url.startsWith("https://")) {
+    const img = document.createElement("img");
+    img.src = ev.image_url;
+    img.alt = "Cover photo for " + ev.title;
+    img.loading = "lazy";
+    img.onerror = () => img.replaceWith(fallbackCover(ev));
+    wrap.appendChild(img);
+  } else {
+    wrap.appendChild(fallbackCover(ev));
+  }
+  return wrap;
+}
