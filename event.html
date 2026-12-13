@@ -51,10 +51,29 @@
     a { color: #0b63ce; }
     @media (max-width: 560px) { .hero h1 { font-size: 32px; } .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 8px; } }
   </style>
+  <link rel="icon" href="assets/bella-roog-logo.png">
+  <link rel="stylesheet" href="theme.css">
+  <script>
+    // Pick the theme before the page shows, so it doesn't flash white
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 </head>
 <body>
   <header class="hero">
-    <div class="topbar"><a href="index.html">← All events</a></div>
+    <nav class="site-nav">
+      <div class="nav-left">
+      <a class="brand" href="index.html" aria-label="Bella Roog BTQ, home">
+        <img src="assets/bella-roog-logo.png" alt="Bella Roog BTQ logo" width="64" height="64">
+        <span class="brand-name">Bella Roog BTQ</span>
+      </a>
+        <a class="back" href="index.html">← All events</a>
+      </div>
+      <button type="button" id="themeToggle" class="theme-toggle">🌙 <span class="label">Dark mode</span></button>
+    </nav>
     <div id="heroContent"><p class="when">Loading event…</p></div>
   </header>
 

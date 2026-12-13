@@ -203,3 +203,29 @@ function shareButton(ev, className) {
   });
   return btn;
 }
+
+// ---- Dark mode ----
+// The page's <head> already picked a theme (saved choice, or the device setting).
+// This wires up the toggle button in the top bar.
+function currentTheme() {
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
+
+function paintThemeToggle(btn) {
+  const dark = currentTheme() === "dark";
+  btn.replaceChildren(el("span", null, dark ? "☀️" : "🌙"), el("span", "label", dark ? "Light mode" : "Dark mode"));
+  btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  btn.setAttribute("aria-pressed", dark ? "true" : "false");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("themeToggle");
+  if (!btn) return;
+  paintThemeToggle(btn);
+  btn.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    paintThemeToggle(btn);
+  });
+});

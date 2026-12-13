@@ -145,3 +145,11 @@ Every event card and event page has a **🔗 Share** button. On a phone it
 opens the phone's share menu. On a computer it copies the event's link.
 The event page also has a **Share on WhatsApp** button. No database changes:
 the link is just `event.html?id=` plus the event's `id`.
+
+## Look and feel
+
+- The **Bella Roog BTQ** logo sits at the top left of every page (and is the
+  browser-tab icon). Clicking it goes back to the home page.
+- A **🌙 Dark mode / ☀️ Light mode** button sits at the top right. The first
+  time, the site follows the device's setting; after a click, the browser
+  remembers the choice. No database changes.

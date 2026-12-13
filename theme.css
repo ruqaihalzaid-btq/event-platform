@@ -1,0 +1,54 @@
+/* Shared by index.html and event.html: top bar (logo + dark mode toggle) and dark mode colours */
+
+/* ---------- Top bar ---------- */
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 960px; margin: 0 auto; padding: 14px 20px; position: relative; z-index: 3; }
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.brand img { width: 64px; height: 64px; border-radius: 50%; background: #fff; padding: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: block; }
+.brand .brand-name { font-weight: 700; letter-spacing: .02em; font-size: 15px; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.nav-left .back { color: #fff; text-decoration: none; font-weight: 600; opacity: .95; }
+.theme-toggle { font: inherit; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.18); color: #fff; cursor: pointer; backdrop-filter: blur(4px); }
+.theme-toggle:hover { background: rgba(255,255,255,.3); }
+@media (max-width: 560px) {
+  .brand img { width: 52px; height: 52px; }
+  .brand .brand-name { display: none; }
+  .theme-toggle .label { display: none; }
+}
+
+/* ---------- Dark mode ---------- */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #121214; color: #e8e8ea; }
+html[data-theme="dark"] .card { background: #1c1c21; border-color: #2e2e36; }
+html[data-theme="dark"] .event-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+html[data-theme="dark"] .meta,
+html[data-theme="dark"] .rsvp-count,
+html[data-theme="dark"] #status,
+html[data-theme="dark"] .facts dt,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .form-hint,
+html[data-theme="dark"] label { color: #a9a9b4; }
+html[data-theme="dark"] .filter-bar .inline { color: #dcdce2; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background: #25252c; color: #eee; border-color: #3b3b46; }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #80808c; }
+html[data-theme="dark"] a { color: #8ab8ff; }
+html[data-theme="dark"] .card h2 a { color: inherit; }
+html[data-theme="dark"] .card h2 a:hover { color: #f08ac9; }
+html[data-theme="dark"] code { background: #2a2a31; color: #eee; padding: 1px 5px; border-radius: 4px; }
+html[data-theme="dark"] .tag { background: #1e2a3d; color: #9cc3ff; }
+html[data-theme="dark"] .tag.free { background: #16301f; color: #7fd69b; }
+html[data-theme="dark"] .tag.paid { background: #3a2a12; color: #f2b866; }
+html[data-theme="dark"] button.secondary { background: transparent; color: #8ab8ff; border-color: #8ab8ff; }
+html[data-theme="dark"] .share-btn { background: transparent; color: #f08ac9; border-color: #f08ac9; }
+html[data-theme="dark"] .share-btn:hover { background: #2a1a25; }
+html[data-theme="dark"] .share-btn.copied,
+html[data-theme="dark"] .rsvp-btn.going { background: #16301f; color: #7fd69b; border-color: #2f7a4a; }
+html[data-theme="dark"] .rsvp-card { background: #24161f; border-color: #4a2a3e; }
+html[data-theme="dark"] .hero .btn.light { background: #1c1c21; color: #f08ac9; }
+html[data-theme="dark"] .hero:not(.has-photo) { background: linear-gradient(135deg, #b8621f 0%, #b33a48 55%, #7e1f66 100%); }
+html[data-theme="dark"] #formMsg.ok { color: #7fd69b; }
+html[data-theme="dark"] #formMsg.err,
+html[data-theme="dark"] .req { color: #ff8a80; }
+html[data-theme="dark"] .map { filter: brightness(.85); }
