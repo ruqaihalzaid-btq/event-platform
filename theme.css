@@ -52,3 +52,6 @@ html[data-theme="dark"] #formMsg.ok { color: #7fd69b; }
 html[data-theme="dark"] #formMsg.err,
 html[data-theme="dark"] .req { color: #ff8a80; }
 html[data-theme="dark"] .map { filter: brightness(.85); }
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .nav-left .back,
+html[data-theme="dark"] .hero .btn.ghost { color: #fff; }
