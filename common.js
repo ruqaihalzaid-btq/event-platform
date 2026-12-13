@@ -120,7 +120,6 @@ function rsvpControl(ev, onChange) {
     const going = hasRsvped(ev.id);
     btn.textContent = going ? "✓ You're going" : "✋ I'm going";
     btn.classList.toggle("going", going);
-    btn.title = going ? "Click to cancel your RSVP" : "Let others know you'll be there";
     btn.setAttribute("aria-pressed", going ? "true" : "false");
     count.textContent = goingText(total);
   }
