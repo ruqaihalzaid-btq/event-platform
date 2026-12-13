@@ -83,3 +83,17 @@ table straight from Supabase every time it opens.
   Nobody can add, change or delete events from the website.
 - The page uses the project's **publishable key**. That key is made to sit in a
   web page; the rule above is what limits it to reading.
+
+## Adding events from the website
+
+The page now has an **Add an event** form. It saves a new row in `events`.
+
+- New rule: **anyone can add an event**. Still nobody can edit or delete
+  events from the website. Only I can, in Supabase.
+- The website can only fill in: title, category, area, venue, event_date,
+  start_time, price_kd, is_free, description. `id` and `created_at` stay automatic.
+- Safety limits on the table (checked by the database, not just the form):
+  - title: 1–120 characters, area: 1–60 characters (both required)
+  - category up to 40, venue up to 120, description up to 500 characters
+  - price_kd between 0 and 1000 KD
+- The form sets `is_free` to true when the price is 0 or empty.

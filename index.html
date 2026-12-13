@@ -17,6 +17,19 @@
     .tag.paid { background: #fff3e0; color: #9a5a00; }
     .desc { margin: 8px 0 0; }
     #status { color: #666; }
+    form.card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    form.card h2, form.card .full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; font-size: 14px; color: #444; gap: 4px; }
+    label.check { flex-direction: row; align-items: center; gap: 8px; }
+    input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+    textarea { min-height: 70px; resize: vertical; }
+    button { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px; background: #0b63ce; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    #formMsg { font-size: 14px; align-self: center; }
+    #formMsg.ok { color: #17733a; }
+    #formMsg.err { color: #b42318; }
+    .req { color: #b42318; }
+    @media (max-width: 560px) { form.card { grid-template-columns: 1fr; } }
     footer { margin-top: 32px; font-size: 14px; color: #777; }
     a { color: #0b63ce; }
   </style>
@@ -24,6 +37,46 @@
 <body>
   <h1>Event Platform</h1>
   <p class="sub">Local events in Kuwait: what, where, when. Loaded live from Supabase.</p>
+
+  <form id="addForm" class="card">
+    <h2>Add an event</h2>
+    <label class="full">Title <span class="req">*</span>
+      <input name="title" required maxlength="120" placeholder="e.g. Book Club Night">
+    </label>
+    <label>Area <span class="req">*</span>
+      <input name="area" required maxlength="60" placeholder="e.g. Salmiya" list="areas">
+      <datalist id="areas">
+        <option>Salmiya</option><option>Kuwait City</option><option>Hawalli</option>
+        <option>Jabriya</option><option>Fahaheel</option><option>Shuwaikh</option>
+      </datalist>
+    </label>
+    <label>Venue
+      <input name="venue" maxlength="120" placeholder="e.g. Marina Mall">
+    </label>
+    <label>Date <span class="req">*</span>
+      <input name="event_date" type="date" required>
+    </label>
+    <label>Start time
+      <input name="start_time" type="time">
+    </label>
+    <label>Category
+      <input name="category" maxlength="40" placeholder="e.g. Tech" list="cats">
+      <datalist id="cats">
+        <option>Business</option><option>Tech</option><option>Photography</option>
+        <option>Sports</option><option>Art</option><option>Food</option><option>Music</option>
+      </datalist>
+    </label>
+    <label>Price (KD)
+      <input name="price_kd" type="number" min="0" max="1000" step="0.001" placeholder="0 = free">
+    </label>
+    <label class="full">Description
+      <textarea name="description" maxlength="500" placeholder="A short note about the event"></textarea>
+    </label>
+    <div class="full" style="display:flex; gap:12px; align-items:center;">
+      <button type="submit">Add event</button>
+      <span id="formMsg"></span>
+    </div>
+  </form>
 
   <p id="status">Loading events…</p>
   <div id="events"></div>
@@ -63,6 +116,7 @@
         );
         if (!res.ok) throw new Error("Supabase answered " + res.status);
         const events = await res.json();
+        listEl.replaceChildren();
 
         if (events.length === 0) {
           statusEl.textContent = "No events yet.";
@@ -93,6 +147,58 @@
         statusEl.textContent = "Couldn't load events: " + err.message;
       }
     }
+
+    // ---- Add-event form ----
+    const form = document.getElementById("addForm");
+    const formMsg = document.getElementById("formMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const text = (k) => (f.get(k) || "").trim() || null;
+      const price = f.get("price_kd") === "" ? 0 : Number(f.get("price_kd"));
+
+      const newEvent = {
+        title: text("title"),
+        area: text("area"),
+        venue: text("venue"),
+        event_date: f.get("event_date"),
+        start_time: f.get("start_time") || null,
+        category: text("category"),
+        price_kd: price,
+        is_free: price === 0,
+        description: text("description")
+      };
+
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      formMsg.className = "";
+      formMsg.textContent = "Saving…";
+      try {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/events", {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(newEvent)
+        });
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.message || "Supabase answered " + res.status);
+        }
+        form.reset();
+        formMsg.className = "ok";
+        formMsg.textContent = "Event added ✓";
+        await loadEvents();
+      } catch (err) {
+        formMsg.className = "err";
+        formMsg.textContent = "Couldn't add event: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     loadEvents();
   </script>
