@@ -97,3 +97,14 @@ The page now has an **Add an event** form. It saves a new row in `events`.
   - category up to 40, venue up to 120, description up to 500 characters
   - price_kd between 0 and 1000 KD
 - The form sets `is_free` to true when the price is 0 or empty.
+
+## Website pages
+
+- `index.html`: the home page. Coloured header, search, filters, sort, the
+  event list and the "Add an event" form.
+- `event.html?id=…`: one event's own page, with all its details, a map of
+  the venue and an "Open in Google Maps" button.
+- `common.js`: the bits both pages share (Supabase address and public key,
+  date formatting, the Google Maps link).
+
+No new columns were needed: the Maps link is built from `venue` + `area`.
