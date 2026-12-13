@@ -84,6 +84,8 @@
   <div class="filter-bar">
     <label class="inline" for="areaFilter">Filter by area</label>
     <select id="areaFilter"><option value="">All areas</option></select>
+    <label class="inline" for="categoryFilter">Category</label>
+    <select id="categoryFilter"><option value="">All categories</option></select>
     <p id="status">Loading events…</p>
   </div>
   <div id="events"></div>
@@ -118,16 +120,24 @@
     const areaFilter = document.getElementById("areaFilter");
     let allEvents = [];
 
-    // Rebuild the area dropdown from the areas that actually have events
-    function fillAreaOptions() {
-      const chosen = areaFilter.value;
-      const areas = [...new Set(allEvents.map(ev => ev.area))].sort((a, b) => a.localeCompare(b));
-      areaFilter.replaceChildren(new Option("All areas", ""));
-      for (const a of areas) {
-        const count = allEvents.filter(ev => ev.area === a).length;
-        areaFilter.appendChild(new Option(a + " (" + count + ")", a));
+    const categoryFilter = document.getElementById("categoryFilter");
+
+    // Rebuild a dropdown from the values that actually appear in the events
+    function fillOptions(select, field, allLabel) {
+      const chosen = select.value;
+      const values = [...new Set(allEvents.map(ev => ev[field]).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+      select.replaceChildren(new Option(allLabel, ""));
+      for (const v of values) {
+        const count = allEvents.filter(ev => ev[field] === v).length;
+        select.appendChild(new Option(v + " (" + count + ")", v));
       }
-      areaFilter.value = areas.includes(chosen) ? chosen : "";
+      select.value = values.includes(chosen) ? chosen : "";
+    }
+
+    function fillAreaOptions() {
+      fillOptions(areaFilter, "area", "All areas");
+      fillOptions(categoryFilter, "category", "All categories");
     }
 
     async function loadEvents() {
@@ -147,14 +157,19 @@
 
     function showEvents() {
         const area = areaFilter.value;
-        const events = area ? allEvents.filter(ev => ev.area === area) : allEvents;
+        const category = categoryFilter.value;
+        const events = allEvents.filter(ev =>
+          (!area || ev.area === area) && (!category || ev.category === category));
         listEl.replaceChildren();
 
+        // e.g. "2 Tech events in Kuwait City"
+        const what = (category ? category + " " : "");
+        const where = area ? " in " + area : "";
         if (events.length === 0) {
-          statusEl.textContent = area ? "No events in " + area + "." : "No events yet.";
+          statusEl.textContent = allEvents.length === 0 ? "No events yet." : "No " + what + "events" + where + ".";
           return;
         }
-        statusEl.textContent = events.length + (events.length === 1 ? " event" : " events") + (area ? " in " + area : "");
+        statusEl.textContent = events.length + " " + what + (events.length === 1 ? "event" : "events") + where;
 
         for (const ev of events) {
           const card = el("div", "card");
@@ -178,6 +193,7 @@
     }
 
     areaFilter.addEventListener("change", showEvents);
+    categoryFilter.addEventListener("change", showEvents);
 
     // ---- Add-event form ----
     const form = document.getElementById("addForm");
