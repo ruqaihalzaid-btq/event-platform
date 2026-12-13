@@ -19,7 +19,9 @@
     #status { color: #666; margin: 0 0 0 auto; }
     .filter-bar { display: flex; align-items: center; gap: 10px; margin: 24px 0 6px; flex-wrap: wrap; }
     .filter-bar .inline { font-size: 15px; color: #333; font-weight: 600; }
-    .filter-bar select { min-width: 170px; }
+    .filter-bar select { min-width: 150px; }
+    .filter-bar #status { flex-basis: 100%; margin: 4px 0 0; }
+    button.secondary { background: #fff; color: #0b63ce; border: 1px solid #0b63ce; padding: 7px 14px; }
     form.card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
     form.card h2, form.card .full { grid-column: 1 / -1; }
     label { display: flex; flex-direction: column; font-size: 14px; color: #444; gap: 4px; }
@@ -86,6 +88,11 @@
     <select id="areaFilter"><option value="">All areas</option></select>
     <label class="inline" for="categoryFilter">Category</label>
     <select id="categoryFilter"><option value="">All categories</option></select>
+    <label class="inline" for="fromDate">From</label>
+    <input id="fromDate" type="date">
+    <label class="inline" for="toDate">To</label>
+    <input id="toDate" type="date">
+    <button type="button" id="clearFilters" class="secondary">Clear</button>
     <p id="status">Loading events…</p>
   </div>
   <div id="events"></div>
@@ -121,6 +128,8 @@
     let allEvents = [];
 
     const categoryFilter = document.getElementById("categoryFilter");
+    const fromDate = document.getElementById("fromDate");
+    const toDate = document.getElementById("toDate");
 
     // Rebuild a dropdown from the values that actually appear in the events
     function fillOptions(select, field, allLabel) {
@@ -158,13 +167,22 @@
     function showEvents() {
         const area = areaFilter.value;
         const category = categoryFilter.value;
+        const from = fromDate.value;   // "YYYY-MM-DD" or ""
+        const to = toDate.value;
         const events = allEvents.filter(ev =>
-          (!area || ev.area === area) && (!category || ev.category === category));
+          (!area || ev.area === area) &&
+          (!category || ev.category === category) &&
+          (!from || ev.event_date >= from) &&
+          (!to || ev.event_date <= to));
         listEl.replaceChildren();
 
-        // e.g. "2 Tech events in Kuwait City"
+        // e.g. "2 Tech events in Kuwait City from 16 Dec 2026"
         const what = (category ? category + " " : "");
-        const where = area ? " in " + area : "";
+        const short = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        const where = (area ? " in " + area : "") +
+          (from && to ? " from " + short(from) + " to " + short(to)
+            : from ? " from " + short(from)
+            : to ? " until " + short(to) : "");
         if (events.length === 0) {
           statusEl.textContent = allEvents.length === 0 ? "No events yet." : "No " + what + "events" + where + ".";
           return;
@@ -194,6 +212,15 @@
 
     areaFilter.addEventListener("change", showEvents);
     categoryFilter.addEventListener("change", showEvents);
+    fromDate.addEventListener("change", showEvents);
+    toDate.addEventListener("change", showEvents);
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      areaFilter.value = "";
+      categoryFilter.value = "";
+      fromDate.value = "";
+      toDate.value = "";
+      showEvents();
+    });
 
     // ---- Add-event form ----
     const form = document.getElementById("addForm");
