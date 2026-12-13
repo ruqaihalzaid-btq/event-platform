@@ -91,6 +91,7 @@
     <span class="pair"><label class="inline" for="categoryFilter">Category</label> <select id="categoryFilter"><option value="">All categories</option></select></span>
     <span class="pair"><label class="inline" for="fromDate">From</label> <input id="fromDate" type="date"></span>
     <span class="pair"><label class="inline" for="toDate">To</label> <input id="toDate" type="date"></span>
+    <span class="pair"><label class="inline" for="sortOrder">Sort</label> <select id="sortOrder"><option value="asc">Date: soonest first</option><option value="desc">Date: latest first</option></select></span>
     <button type="button" id="clearFilters" class="secondary">Clear</button>
     <p id="status">Loading events…</p>
   </div>
@@ -130,6 +131,7 @@
     const fromDate = document.getElementById("fromDate");
     const toDate = document.getElementById("toDate");
     const titleSearch = document.getElementById("titleSearch");
+    const sortOrder = document.getElementById("sortOrder");
 
     // Rebuild a dropdown from the values that actually appear in the events
     function fillOptions(select, field, allLabel) {
@@ -176,6 +178,11 @@
           (!from || ev.event_date >= from) &&
           (!to || ev.event_date <= to) &&
           (!query || ev.title.toLowerCase().includes(query)));
+
+        // Sort by date, then by start time (events with no time go last that day)
+        const key = ev => ev.event_date + " " + (ev.start_time || "99:99");
+        events.sort((a, b) => key(a).localeCompare(key(b)));
+        if (sortOrder.value === "desc") events.reverse();
         listEl.replaceChildren();
 
         // e.g. "2 Tech events in Kuwait City from 16 Dec 2026"
@@ -218,12 +225,14 @@
     fromDate.addEventListener("change", showEvents);
     toDate.addEventListener("change", showEvents);
     titleSearch.addEventListener("input", showEvents);
+    sortOrder.addEventListener("change", showEvents);
     document.getElementById("clearFilters").addEventListener("click", () => {
       areaFilter.value = "";
       categoryFilter.value = "";
       fromDate.value = "";
       toDate.value = "";
       titleSearch.value = "";
+      sortOrder.value = "asc";
       showEvents();
     });
 
