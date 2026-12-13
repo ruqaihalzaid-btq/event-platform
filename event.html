@@ -38,6 +38,11 @@
     .rsvp-btn.going { background: #e7f6ec; border-color: #17733a; color: #17733a; }
     .rsvp-btn:disabled { opacity: .6; cursor: default; }
     .rsvp-count { color: #555; font-size: 15px; }
+    .share-btn { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 2px solid #c2349b; background: #fff; color: #c2349b; cursor: pointer; }
+    .share-btn:hover { background: #fff7fb; }
+    .share-btn.copied { border-color: #17733a; color: #17733a; background: #e7f6ec; }
+    .wa-btn { display: inline-block; padding: 9px 16px; border-radius: 999px; font-weight: 600; text-decoration: none; background: #25d366; color: #fff; }
+    .share-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
     .rsvp-card { text-align: center; background: #fff7fb; border-color: #f3c6e2; }
     .rsvp-card .rsvp { justify-content: center; }
     .hero .going-pill { display: inline-block; margin-top: 10px; font-size: 14px; background: rgba(255,255,255,.2); padding: 3px 12px; border-radius: 999px; }
@@ -175,6 +180,14 @@
         pill.textContent = "🙋 " + goingText(n);
         goingDd.textContent = goingText(n);
       }));
+      rsvp.appendChild(el("p", null, "Know someone who'd like this? Share it:"));
+      const shareRow = el("div", "share-row");
+      const wa = el("a", "wa-btn", "💬 Share on WhatsApp");
+      wa.href = whatsappUrl(ev);
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      shareRow.append(shareButton(ev), wa);
+      rsvp.appendChild(shareRow);
 
       contentEl.replaceChildren(rsvp, about, details, venue);
     }

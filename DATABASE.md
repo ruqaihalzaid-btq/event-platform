@@ -138,3 +138,10 @@ Every event has an **✋ I'm going** button, on its card and on its own page.
 - There's no login, so this is a simple counter: someone could RSVP again
   from another browser. Good enough for a practice project. Real names or
   stopping duplicates would need a login and an `rsvps` table.
+
+## Share button
+
+Every event card and event page has a **🔗 Share** button. On a phone it
+opens the phone's share menu. On a computer it copies the event's link.
+The event page also has a **Share on WhatsApp** button. No database changes:
+the link is just `event.html?id=` plus the event's `id`.

@@ -34,6 +34,9 @@
     .rsvp-btn.going { background: #e7f6ec; border-color: #17733a; color: #17733a; }
     .rsvp-btn:disabled { opacity: .6; cursor: default; }
     .rsvp-count { color: #555; font-size: 15px; }
+    .share-btn { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 2px solid #c2349b; background: #fff; color: #c2349b; cursor: pointer; }
+    .share-btn:hover { background: #fff7fb; }
+    .share-btn.copied { border-color: #17733a; color: #17733a; background: #e7f6ec; }
     .event-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); transform: translateY(-1px); }
     .meta a { color: #0b63ce; text-decoration: none; }
     .meta a:hover { text-decoration: underline; }
@@ -253,7 +256,9 @@
           card.appendChild(tags);
 
           if (ev.description) card.appendChild(el("p", "desc", ev.description));
-          card.appendChild(rsvpControl(ev));
+          const rsvp = rsvpControl(ev);
+          rsvp.appendChild(shareButton(ev));
+          card.appendChild(rsvp);
 
           const links = el("div", "card-links");
           const more = el("a", null, "View details →");

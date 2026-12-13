@@ -147,3 +147,59 @@ function rsvpControl(ev, onChange) {
   box.append(btn, count);
   return box;
 }
+
+// ---- Share ----
+// The full link to an event's own page, e.g. https://…/event.html?id=3
+function eventLink(ev) {
+  return new URL("event.html?id=" + encodeURIComponent(ev.id), location.href).href;
+}
+
+function shareText(ev) {
+  const when = formatDate(ev.event_date) + (ev.start_time ? " · " + formatTime(ev.start_time) : "");
+  return ev.title + " · " + when + " · " + placeText(ev);
+}
+
+function whatsappUrl(ev) {
+  return "https://wa.me/?text=" + encodeURIComponent(shareText(ev) + "\n" + eventLink(ev));
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers: copy using a hidden text box
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.style.position = "fixed";
+    box.style.opacity = "0";
+    document.body.appendChild(box);
+    box.select();
+    const ok = document.execCommand("copy");
+    box.remove();
+    return ok;
+  }
+}
+
+// A "Share" button. On phones it opens the share menu (WhatsApp, Messages…);
+// elsewhere it copies the event's link and says "Link copied ✓".
+function shareButton(ev, className) {
+  const btn = el("button", "share-btn " + (className || ""), "🔗 Share");
+  btn.type = "button";
+  btn.addEventListener("click", async () => {
+    const data = { title: ev.title, text: shareText(ev), url: eventLink(ev) };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return;   // they closed the share menu
+      }
+    }
+    const ok = await copyText(data.url);
+    btn.textContent = ok ? "✓ Link copied" : "Couldn't copy";
+    btn.classList.toggle("copied", ok);
+    setTimeout(() => { btn.textContent = "🔗 Share"; btn.classList.remove("copied"); }, 2000);
+  });
+  return btn;
+}
