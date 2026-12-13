@@ -55,3 +55,6 @@ html[data-theme="dark"] .map { filter: brightness(.85); }
 html[data-theme="dark"] .brand,
 html[data-theme="dark"] .nav-left .back,
 html[data-theme="dark"] .hero .btn.ghost { color: #fff; }
+html[data-theme="dark"] .wa-btn,
+html[data-theme="dark"] a.btn:not(.outline) { color: #fff; }
+html[data-theme="dark"] a.btn.outline { background: transparent; color: #f08ac9; border-color: #f08ac9; }
