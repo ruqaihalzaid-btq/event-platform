@@ -25,3 +25,15 @@ Everything lives in one table in Supabase, so any device can reach it.
 
 Row Level Security is on, so nobody can read or change the table from the
 internet until I add a rule for it (later this week, with the website).
+
+## My 3 rows
+
+Events I'd actually go to this week:
+
+| id | title | category | area | venue | event_date | start_time | price_kd | is_free |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Startup Meetup | Business | Salmiya | Sultan Center Co-working, Salem Al Mubarak St | 2026-12-15 | 19:00 | 0.000 | true |
+| 2 | Photography Walk | Photography | Kuwait City | Kuwait Towers | 2026-12-16 | 16:30 | 0.000 | true |
+| 3 | AI Workshop | Tech | Kuwait City | CODED | 2026-12-17 | 18:00 | 5.000 | false |
+
+`id` and `created_at` filled themselves in.
