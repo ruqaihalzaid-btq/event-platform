@@ -16,7 +16,10 @@
     .tag.free { background: #e7f6ec; color: #17733a; }
     .tag.paid { background: #fff3e0; color: #9a5a00; }
     .desc { margin: 8px 0 0; }
-    #status { color: #666; }
+    #status { color: #666; margin: 0 0 0 auto; }
+    .filter-bar { display: flex; align-items: center; gap: 10px; margin: 24px 0 6px; flex-wrap: wrap; }
+    .filter-bar .inline { font-size: 15px; color: #333; font-weight: 600; }
+    .filter-bar select { min-width: 170px; }
     form.card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
     form.card h2, form.card .full { grid-column: 1 / -1; }
     label { display: flex; flex-direction: column; font-size: 14px; color: #444; gap: 4px; }
@@ -78,7 +81,11 @@
     </div>
   </form>
 
-  <p id="status">Loading events…</p>
+  <div class="filter-bar">
+    <label class="inline" for="areaFilter">Filter by area</label>
+    <select id="areaFilter"><option value="">All areas</option></select>
+    <p id="status">Loading events…</p>
+  </div>
   <div id="events"></div>
 
   <footer>
@@ -108,6 +115,21 @@
       });
     }
 
+    const areaFilter = document.getElementById("areaFilter");
+    let allEvents = [];
+
+    // Rebuild the area dropdown from the areas that actually have events
+    function fillAreaOptions() {
+      const chosen = areaFilter.value;
+      const areas = [...new Set(allEvents.map(ev => ev.area))].sort((a, b) => a.localeCompare(b));
+      areaFilter.replaceChildren(new Option("All areas", ""));
+      for (const a of areas) {
+        const count = allEvents.filter(ev => ev.area === a).length;
+        areaFilter.appendChild(new Option(a + " (" + count + ")", a));
+      }
+      areaFilter.value = areas.includes(chosen) ? chosen : "";
+    }
+
     async function loadEvents() {
       try {
         const res = await fetch(
@@ -115,14 +137,24 @@
           { headers: { apikey: SUPABASE_KEY } }
         );
         if (!res.ok) throw new Error("Supabase answered " + res.status);
-        const events = await res.json();
+        allEvents = await res.json();
+        fillAreaOptions();
+        showEvents();
+      } catch (err) {
+        statusEl.textContent = "Couldn't load events: " + err.message;
+      }
+    }
+
+    function showEvents() {
+        const area = areaFilter.value;
+        const events = area ? allEvents.filter(ev => ev.area === area) : allEvents;
         listEl.replaceChildren();
 
         if (events.length === 0) {
-          statusEl.textContent = "No events yet.";
+          statusEl.textContent = area ? "No events in " + area + "." : "No events yet.";
           return;
         }
-        statusEl.textContent = events.length + " events";
+        statusEl.textContent = events.length + (events.length === 1 ? " event" : " events") + (area ? " in " + area : "");
 
         for (const ev of events) {
           const card = el("div", "card");
@@ -143,10 +175,9 @@
           if (ev.description) card.appendChild(el("p", "desc", ev.description));
           listEl.appendChild(card);
         }
-      } catch (err) {
-        statusEl.textContent = "Couldn't load events: " + err.message;
-      }
     }
+
+    areaFilter.addEventListener("change", showEvents);
 
     // ---- Add-event form ----
     const form = document.getElementById("addForm");
