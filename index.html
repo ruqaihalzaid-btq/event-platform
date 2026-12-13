@@ -20,6 +20,7 @@
     .filter-bar { display: flex; align-items: center; gap: 10px; margin: 24px 0 6px; flex-wrap: wrap; }
     .filter-bar .inline { font-size: 15px; color: #333; font-weight: 600; }
     .filter-bar select { min-width: 150px; }
+    .filter-bar .pair { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
     .filter-bar #status { flex-basis: 100%; margin: 4px 0 0; }
     button.secondary { background: #fff; color: #0b63ce; border: 1px solid #0b63ce; padding: 7px 14px; }
     form.card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
@@ -84,14 +85,10 @@
   </form>
 
   <div class="filter-bar">
-    <label class="inline" for="areaFilter">Filter by area</label>
-    <select id="areaFilter"><option value="">All areas</option></select>
-    <label class="inline" for="categoryFilter">Category</label>
-    <select id="categoryFilter"><option value="">All categories</option></select>
-    <label class="inline" for="fromDate">From</label>
-    <input id="fromDate" type="date">
-    <label class="inline" for="toDate">To</label>
-    <input id="toDate" type="date">
+    <span class="pair"><label class="inline" for="areaFilter">Filter by area</label> <select id="areaFilter"><option value="">All areas</option></select></span>
+    <span class="pair"><label class="inline" for="categoryFilter">Category</label> <select id="categoryFilter"><option value="">All categories</option></select></span>
+    <span class="pair"><label class="inline" for="fromDate">From</label> <input id="fromDate" type="date"></span>
+    <span class="pair"><label class="inline" for="toDate">To</label> <input id="toDate" type="date"></span>
     <button type="button" id="clearFilters" class="secondary">Clear</button>
     <p id="status">Loading events…</p>
   </div>
