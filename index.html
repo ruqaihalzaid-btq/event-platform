@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Platform</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.5; }
+    h1 { margin-bottom: 4px; }
+    .sub { color: #666; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e5e5; }
+    th { background: #f6f6f6; }
+    code { background: #f2f2f2; padding: 1px 5px; border-radius: 4px; }
+    .note { background: #fff8e1; border: 1px solid #f0d98c; padding: 12px 14px; border-radius: 8px; }
+    a { color: #0b63ce; }
+  </style>
+</head>
+<body>
+  <h1>Event Platform</h1>
+  <p class="sub">Local events in Kuwait: what, where, when.</p>
+
+  <p class="note">The website is coming later this week. For now the data lives in one
+  Supabase table called <code>events</code>. This page explains that table.</p>
+
+  <h2>The <code>events</code> table</h2>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Why</th></tr>
+    <tr><td><code>id</code></td><td>number (auto)</td><td>Unique number for every event</td></tr>
+    <tr><td><code>created_at</code></td><td>date + time (auto)</td><td>When the event was added</td></tr>
+    <tr><td><code>title</code></td><td>text</td><td>Name of the event</td></tr>
+    <tr><td><code>category</code></td><td>text</td><td>Kind of event, to filter by</td></tr>
+    <tr><td><code>area</code></td><td>text</td><td>Area in Kuwait, to filter by</td></tr>
+    <tr><td><code>venue</code></td><td>text</td><td>Exact place</td></tr>
+    <tr><td><code>event_date</code></td><td>date</td><td>Day it happens, to sort by</td></tr>
+    <tr><td><code>start_time</code></td><td>time</td><td>When it starts</td></tr>
+    <tr><td><code>price_kd</code></td><td>number</td><td>Ticket price in KD</td></tr>
+    <tr><td><code>is_free</code></td><td>true/false</td><td>Is it free?</td></tr>
+    <tr><td><code>description</code></td><td>text</td><td>Short note</td></tr>
+  </table>
+
+  <p>Full details: <a href="https://github.com/ruqaihalzaid-btq/event-platform/blob/main/DATABASE.md">DATABASE.md on GitHub</a></p>
+</body>
+</html>
